@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia dos Heróis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#heroes">Pular para o conteúdo</a>
+<header>
+  <a class="logo" href="#top">Guia dos Heróis</a>
+  <nav aria-label="Principal">
+    <a href="#destaques">Destaques</a><a href="#heroes">Heróis</a><a href="#como">Como usar</a><a href="#contato">Contato</a>
+  </nav>
+  <div class="tools">
+    <button id="theme" type="button">Alternar tema</button>
+    <button id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11y">Acessibilidade</button>
+    <button id="loginBtn" type="button">Entrar</button>
+  </div>
+</header>
+
+<section id="a11y" hidden aria-label="Painel de acessibilidade">
+  <button id="fontUp" type="button">Aumentar fonte</button>
+  <button id="fontDown" type="button">Diminuir fonte</button>
+  <button id="contrast" type="button" aria-pressed="false">Alto contraste</button>
+  <button id="motion" type="button" aria-pressed="false">Reduzir animações</button>
+  <button id="reset" type="button">Restaurar padrão</button>
+</section>
+
+<main id="top">
+  <section class="hero">
+    <h1>Descubra quem é quem no universo dos super-heróis</h1>
+    <p>Pesquise personagens, favorite os seus preferidos e conheça uma curiosidade de cada um.</p>
+    <a class="btn" href="#heroes">Explorar heróis</a>
+  </section>
+
+  <section id="destaques" aria-labelledby="t1">
+    <h2 id="t1">Heróis em destaque</h2>
+    <div class="carousel" role="group" aria-roledescription="carrossel" aria-label="Heróis em destaque">
+      <div id="slide" aria-live="polite"></div>
+      <div class="ctrl">
+        <button id="prev" type="button" aria-label="Herói anterior">‹</button>
+        <button id="pause" type="button">Pausar</button>
+        <button id="next" type="button" aria-label="Próximo herói">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="heroes" aria-labelledby="t2">
+    <h2 id="t2">Todos os heróis</h2>
+    <label for="q">Buscar herói</label>
+    <input id="q" type="search" placeholder="Ex.: Hulk">
+    <div class="tabs" role="group" aria-label="Filtrar por equipe">
+      <button type="button" data-t="Todos" aria-pressed="true">Todos</button>
+      <button type="button" data-t="Vingadores" aria-pressed="false">Vingadores</button>
+      <button type="button" data-t="X-Men" aria-pressed="false">X-Men</button>
+      <button type="button" data-t="Guardiões" aria-pressed="false">Guardiões</button>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </section>
+
+  <section id="como" aria-labelledby="t3">
+    <h2 id="t3">Como usar o guia</h2>
+    <div class="grid">
+      <article class="card"><h3>Explore</h3><p>Use a busca e as abas de equipe para encontrar um herói.</p></article>
+      <article class="card"><h3>Favorite</h3><p>Marque seus preferidos. Eles ficam salvos neste navegador.</p></article>
+      <article class="card"><h3>Personalize</h3><p>No painel de acessibilidade, mude o tema, a fonte e o contraste.</p></article>
+    </div>
+  </section>
+
+  <section id="contato" aria-labelledby="t4">
+    <h2 id="t4">Sugira um herói</h2>
+    <form id="contact" novalidate>
+      <label for="cn">Nome</label><input id="cn" autocomplete="name">
+      <label for="ce">E-mail</label><input id="ce" type="email" autocomplete="email">
+      <label for="cm">Mensagem</label><textarea id="cm" rows="4"></textarea>
+      <button class="btn" type="submit">Enviar sugestão</button>
+      <p id="cmsg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Guia dos Heróis · Projeto acadêmico sem fins lucrativos, feito para a disciplina de Desenvolvimento de Interfaces.</p>
+  <p>Personagens e marcas pertencem aos seus respectivos detentores. Fontes das imagens: [preencher].</p>
+</footer>
+
+<dialog id="login" aria-labelledby="lt">
+  <form id="loginForm" novalidate>
+    <h2 id="lt">Entrar</h2>
+    <label for="le">E-mail</label><input id="le" type="email" autocomplete="email">
+    <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">Entrar</button>
+    <button type="button" id="lclose">Fechar</button>
+    <p id="lmsg" role="status"></p>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
